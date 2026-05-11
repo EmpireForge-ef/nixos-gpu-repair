@@ -123,7 +123,7 @@ Bench scripts (`scripts/`):
 `virtualisation.libvirtd` is enabled in `configuration.nix` with:
 - `qemu_kvm` as the QEMU package
 - `swtpm` for emulated TPM (Windows 11 guests)
-- `OVMFFull` for UEFI firmware
+- OVMF (UEFI firmware) — bundled with QEMU on current nixpkgs, no extra wiring
 
 The user is in the `libvirtd` and `kvm` groups, so:
 ```bash
