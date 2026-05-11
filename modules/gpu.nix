@@ -13,7 +13,6 @@
       # Vulkan is provided by RADV (mesa); amdvlk was removed upstream.
       rocmPackages.clr.icd
       libva
-      vaapiVdpau
       libvdpau-va-gl
     ];
   };
