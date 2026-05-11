@@ -10,14 +10,11 @@
     enable32Bit = true;
     extraPackages = with pkgs; [
       # Userspace bits expected by ROCm / Vulkan / VAAPI test loads.
+      # Vulkan is provided by RADV (mesa); amdvlk was removed upstream.
       rocmPackages.clr.icd
-      amdvlk
       libva
       vaapiVdpau
       libvdpau-va-gl
-    ];
-    extraPackages32 = with pkgs.pkgsi686Linux; [
-      amdvlk
     ];
   };
 

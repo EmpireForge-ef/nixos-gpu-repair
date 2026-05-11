@@ -109,7 +109,7 @@ System packages (`modules/packages.nix`):
 
 Driver side (`modules/gpu.nix`):
 - `amdgpu` loaded in initrd
-- `hardware.graphics` with ROCm ICD, AMDVLK, VAAPI
+- `hardware.graphics` with ROCm ICD and VAAPI (Vulkan via mesa RADV)
 - `amdgpu.ppfeaturemask=0xffffffff` unlocks overclock sysfs entries —
   useful for testing whether a card is stable at stock vs. underclocked
 
