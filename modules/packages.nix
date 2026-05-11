@@ -43,7 +43,7 @@
 
     # ----- General GPU inspection -----
     nvtopPackages.amd    # like top, but for GPUs
-    glxinfo              # glxinfo / eglinfo
+    mesa-demos           # glxinfo / glxgears / eglinfo
     vulkan-tools         # vulkaninfo, vkcube
     clinfo               # OpenCL device probe
     libva-utils          # vainfo — VAAPI capability check

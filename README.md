@@ -93,7 +93,7 @@ System packages (`modules/packages.nix`):
 | `amdgpu_top`     | Detailed amdgpu metrics TUI                     |
 | `rocm-smi`       | AMD clocks/temps/fans/power/VBIOS               |
 | `rocminfo`       | ROCm device enumeration                          |
-| `glxinfo`        | OpenGL renderer / extensions                    |
+| `mesa-demos`     | `glxinfo` / `glxgears` / `eglinfo`              |
 | `vulkaninfo`     | Vulkan device probe                              |
 | `clinfo`         | OpenCL device probe                              |
 | `vainfo`         | VAAPI capability check                           |
