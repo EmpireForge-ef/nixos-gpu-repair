@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# gpu-stress — run a quick GL benchmark while logging clocks/temps/power.
+# Useful for catching unstable cards that pass at idle but crash under load.
+set -euo pipefail
+
+LOG=${LOG:-/tmp/gpu-stress-$(date +%Y%m%d-%H%M%S).log}
+DURATION=${DURATION:-60}
+
+echo "Logging to $LOG (duration: ${DURATION}s)"
+echo "Run \`tail -f $LOG\` in another terminal to watch live."
+
+# Background metrics logger
+(
+    end=$(( $(date +%s) + DURATION ))
+    while [ "$(date +%s)" -lt "$end" ]; do
+        printf '\n[%s]\n' "$(date +%H:%M:%S)" >> "$LOG"
+        rocm-smi --showclocks --showtemp --showfan --showpower >> "$LOG" 2>&1 || true
+        sleep 2
+    done
+) &
+LOGGER_PID=$!
+
+# Foreground GL load
+timeout "$DURATION" glmark2 || true
+
+wait "$LOGGER_PID" 2>/dev/null || true
+
+echo
+echo "Done. Full log: $LOG"
+echo "Quick summary (max temp / power):"
+grep -E 'Temperature|Average Graphics Package Power' "$LOG" | sort -u | tail -n 10

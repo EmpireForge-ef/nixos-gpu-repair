@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# gpu-info — one-shot snapshot of every AMD GPU currently in the system.
+# Useful as a "first triage" after plugging a card in.
+set -euo pipefail
+
+bar() { printf '\n=== %s ===\n' "$*"; }
+
+bar "PCIe (lspci)"
+lspci -nnk | grep -EA3 'VGA|3D|Display' || true
+
+bar "DRM devices (/dev/dri)"
+ls -l /dev/dri 2>/dev/null || true
+
+bar "amdgpu sysfs cards"
+for card in /sys/class/drm/card[0-9]*; do
+    [ -e "$card/device/vendor" ] || continue
+    vendor=$(cat "$card/device/vendor")
+    [ "$vendor" = "0x1002" ] || continue
+    name=$(basename "$card")
+    printf '%s: %s\n' "$name" "$(cat "$card/device/uevent" | grep PCI_ID || true)"
+done
+
+bar "rocm-smi"
+rocm-smi || true
+
+bar "rocm-smi clocks / temps / fans / power"
+rocm-smi --showclocks --showtemp --showfan --showpower --showmeminfo vram || true
+
+bar "rocm-smi VBIOS"
+rocm-smi --showvbios || true
+
+bar "Vulkan devices"
+vulkaninfo --summary 2>/dev/null || echo "(vulkaninfo not available)"
+
+bar "OpenCL devices"
+clinfo -l 2>/dev/null || echo "(clinfo not available)"
+
+bar "VAAPI"
+vainfo 2>/dev/null | head -n 20 || echo "(vainfo not available)"
+
+bar "Kernel ring buffer (amdgpu)"
+dmesg 2>/dev/null | grep -i amdgpu | tail -n 20 || true
