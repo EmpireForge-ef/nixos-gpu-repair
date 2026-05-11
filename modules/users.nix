@@ -5,6 +5,10 @@
 
   users.users.empireforge = {
     isNormalUser = true;
+    # First-boot bootstrap only. Log in with this, run `passwd` to set a
+    # real password, then comment this out again and rebuild. Do NOT push
+    # a real password to this public repo.
+    initialPassword = "changeme";
     extraGroups = [
       "wheel"
       "networkmanager"
