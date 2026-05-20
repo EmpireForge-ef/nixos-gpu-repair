@@ -9,6 +9,12 @@
       command = "${pkgs.tuigreet}/bin/tuigreet --cmd start-hyprland";
       user = "greeter";
     };
+    # Headless remote bench: auto-launch Hyprland as empireforge at boot so
+    # Sunshine has a session to stream into without a local keyboard login.
+    initial_session = {
+      command = "start-hyprland";
+      user = "empireforge";
+    };
   };
 
   environment.systemPackages = with pkgs; [

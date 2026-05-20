@@ -1,0 +1,21 @@
+# Claude Code local state — kept out of the public repo
+CLAUDE.md
+.claude/
+
+# Nix build outputs
+result
+result-*
+
+# direnv / lorri local state
+.direnv/
+.envrc.local
+
+# Editor scratch
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# OS noise
+.DS_Store
+Thumbs.db

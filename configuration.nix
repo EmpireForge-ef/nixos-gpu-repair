@@ -6,6 +6,7 @@
     ./modules/users.nix
     ./modules/packages.nix
     ./modules/gpu.nix
+    ./modules/sunshine.nix
     ./desktop/hyprland.nix
   ];
 
@@ -15,7 +16,10 @@
 
   # Bootloader
   boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 5;
+  # Keep only the last 3 generations on the EFI partition. systemd-boot copies
+  # the kernel + initrd of each kept generation into /boot, which is small —
+  # higher values fill it up fast.
+  boot.loader.systemd-boot.configurationLimit = 3;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # The repair bench may host either AMD or Intel CPUs; load both KVM modules
@@ -60,7 +64,14 @@
   };
 
   # SSH for remote bench access
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
 
   # udev rules for accessing GPU-related USB programmers (CH341a, etc.)
   # used for BIOS reflashing — without these, the device only works as root.

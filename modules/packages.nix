@@ -19,7 +19,9 @@
     smartmontools
     lm_sensors    # `sensors` for board-level temps
     acpi
-
+    
+    brave
+    claude-code
     # ----- Search and navigation -----
     fzf
     ripgrep
